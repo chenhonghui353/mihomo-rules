@@ -1,0 +1,64 @@
+name: Sync rule sets and icons
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "rules-list.txt"
+      - "icons-list.txt"
+      - ".github/workflows/sync.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download rule sets
+        run: |
+          mkdir -p rules
+          while read -r name url; do
+            case "$name" in ''|'#'*) continue ;; esac
+            ext="${url##*.}"
+            out="rules/${name}.${ext}"
+            if curl -fsSL --retry 3 --connect-timeout 15 -o "${out}.tmp" "$url" && [ -s "${out}.tmp" ]; then
+              mv "${out}.tmp" "$out"
+              echo "OK   $name"
+            else
+              rm -f "${out}.tmp"
+              echo "FAIL $name (keep old file if any)"
+            fi
+          done < rules-list.txt
+
+      - name: Download icons
+        run: |
+          mkdir -p icons
+          while read -r name url; do
+            case "$name" in ''|'#'*) continue ;; esac
+            out="icons/${name}"
+            if curl -fsSL --retry 3 --connect-timeout 15 -o "${out}.tmp" "$url" && [ -s "${out}.tmp" ]; then
+              mv "${out}.tmp" "$out"
+              echo "OK   $name"
+            else
+              rm -f "${out}.tmp"
+              echo "FAIL $name (keep old file if any)"
+            fi
+          done < icons-list.txt
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add rules/ icons/
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "sync rule sets and icons $(date -u +%F)"
+            git push
+          fi

@@ -27,3 +27,6 @@ payload:
   - DOMAIN,robo.qutv.de
   - DOMAIN,robo.616626.xyz
   - DOMAIN,vip.roboemby.de
+  - DOMAIN-SUFFIX,taptap.cn
+  - DOMAIN-SUFFIX,taptapdada.com
+  - DOMAIN-SUFFIX,tapimg.com

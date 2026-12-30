@@ -1,4 +1,6 @@
 payload:
+  - DOMAIN-SUFFIX,hhy666.cc
+  - DOMAIN-KEYWORD,hhy666
   - DOMAIN-SUFFIX,anticheatexpert.com
   - DOMAIN-SUFFIX,biligame.com
   - DOMAIN,idcconfig.gcloudsdk.com
@@ -42,5 +44,3 @@ payload:
   - DOMAIN,alt6-mtalk.google.com
   - DOMAIN,alt7-mtalk.google.com
   - DOMAIN,alt8-mtalk.google.com
-  - DOMAIN-KEYWORD,hhy666
-  - DOMAIN-SUFFIX,hhy666.cc

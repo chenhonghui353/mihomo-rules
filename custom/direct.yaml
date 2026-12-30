@@ -42,6 +42,5 @@ payload:
   - DOMAIN,alt6-mtalk.google.com
   - DOMAIN,alt7-mtalk.google.com
   - DOMAIN,alt8-mtalk.google.com
-  - DOMAIN,sub.hhy666.cc
-  - DOMAIN,e1mzjcaa.hhy666.cc
   - DOMAIN-KEYWORD,hhy666
+  - DOMAIN-SUFFIX,hhy666.cc
